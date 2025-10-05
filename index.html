@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Actividad 8. Ejercicio - Visualización de datos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 25px; background: #f4f7fb; color: #222; }
+    h1 { text-align: center; color: #0b5394; margin-bottom: 10px; }
+    h2 { color: #333; margin-top: 30px; }
+    h3 { color: #0b5394; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; background: #fff; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background: #0b5394; color: white; }
+    .note { font-size: 0.9em; color: #555; margin-bottom: 15px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .full { grid-column: 1 / -1; }
+    .card { background: white; padding: 12px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08) }
+    footer { text-align: center; margin-top: 40px; font-size: 0.9em; color: #666; }
+    @media(max-width:800px){ .grid{ grid-template-columns: 1fr } }
+  </style>
+
+  <script>
+    google.charts.load('current', {packages:['corechart','table']});
+    google.charts.setOnLoadCallback(drawAll);
+
+    const DATA_INDICADORES = [
+      ['Indicador', '2008', '2018'],
+      ['% Población en pobreza', 44.4, 41.9],
+      ['Personas en pobreza (millones)', 49.5, 52.4],
+      ['% Pobreza extrema', 11.0, 7.4],
+      ['Personas en pobreza extrema (millones)', 12.3, 9.3]
+    ];
+
+    const DATA_CARENCIAS_2018 = [
+      ['Carencia', 'Porcentaje'],
+      ['Rezago educativo', 16.9],
+      ['Servicios de salud', 16.2],
+      ['Seguridad social', 57.3],
+      ['Calidad y espacios vivienda', 11.1],
+      ['Servicios básicos vivienda', 19.8],
+      ['Acceso a la alimentación', 20.4]
+    ];
+
+    function drawAll() {
+      // Tabla general
+      var tableData = google.visualization.arrayToDataTable(DATA_INDICADORES);
+      var table = new google.visualization.Table(document.getElementById('table_div'));
+      table.draw(tableData, {showRowNumber: false, width: '100%'});
+
+      // Gráfico 1: Línea
+      var lineData = google.visualization.arrayToDataTable([
+        ['Año', 'Porcentaje pobreza'],
+        ['2008', 44.4],
+        ['2018', 41.9]
+      ]);
+      var lineOptions = {title: 'Evolución del porcentaje de pobreza (2008-2018)', legend: {position: 'none'}, height: 300};
+      var lineChart = new google.visualization.LineChart(document.getElementById('chart_line'));
+      lineChart.draw(lineData, lineOptions);
+
+      // Gráfico 2: Columnas
+      var colData = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza (millones)', 'Pobreza extrema (millones)'],
+        ['2008', 49.5, 12.3],
+        ['2018', 52.4, 9.3]
+      ]);
+      var colOptions = {title: 'Personas en pobreza y pobreza extrema (millones)', height: 320, legend: {position: 'top'}, isStacked: false};
+      var colChart = new google.visualization.ColumnChart(document.getElementById('chart_col'));
+      colChart.draw(colData, colOptions);
+
+      // Gráfico 3: Barras
+      var barData = google.visualization.arrayToDataTable([
+        ['Indicador', '2008', '2018'],
+        ['% Población en pobreza', 44.4, 41.9],
+        ['% Pobreza extrema', 11.0, 7.4]
+      ]);
+      var barOptions = {title: 'Comparación de pobreza por tipo', height: 300, legend: {position: 'top'}};
+      var barChart = new google.visualization.BarChart(document.getElementById('chart_bar'));
+      barChart.draw(barData, barOptions);
+
+      // Gráfico 4: Pastel
+      var pieData = google.visualization.arrayToDataTable(DATA_CARENCIAS_2018);
+      var pieOptions = {title: 'Carencias sociales (2018)', height: 360};
+      var pieChart = new google.visualization.PieChart(document.getElementById('chart_pie'));
+      pieChart.draw(pieData, pieOptions);
+
+      // Gráfico 5: Área
+      var areaData = google.visualization.arrayToDataTable([
+        ['Año', 'Población en pobreza'],
+        ['2008', 49.5],
+        ['2018', 52.4]
+      ]);
+      var areaOptions = {title: 'Distribución acumulada de población en pobreza (millones)', height: 300};
+      var areaChart = new google.visualization.AreaChart(document.getElementById('chart_area'));
+      areaChart.draw(areaData, areaOptions);
+    }
+  </script>
+</head>
+
+<body>
+  <h1>Actividad 8. Ejercicio</h1>
+  <p class="note" style="text-align:center;">Tablero: Pobreza en México 2008 vs 2018 — Fuente: CONEVAL</p>
+
+  <h2>1. Conjunto de tablas con la información base de cada gráfico</h2>
+
+  <h3>Tabla 1. Porcentaje de población en pobreza (2008–2018)</h3>
+  <table>
+    <tr><th>Año</th><th>% Población en pobreza</th></tr>
+    <tr><td>2008</td><td>44.4%</td></tr>
+    <tr><td>2018</td><td>41.9%</td></tr>
+  </table>
+
+  <h3>Tabla 2. Personas en pobreza y pobreza extrema (millones)</h3>
+  <table>
+    <tr><th>Año</th><th>Pobreza (millones)</th><th>Pobreza extrema (millones)</th></tr>
+    <tr><td>2008</td><td>49.5</td><td>12.3</td></tr>
+    <tr><td>2018</td><td>52.4</td><td>9.3</td></tr>
+  </table>
+
+  <h3>Tabla 3. Carencias sociales (porcentaje de población con carencia)</h3>
+  <table>
+    <tr><th>Carencia</th><th>Porcentaje (2018)</th></tr>
+    <tr><td>Rezago educativo</td><td>16.9%</td></tr>
+    <tr><td>Servicios de salud</td><td>16.2%</td></tr>
+    <tr><td>Seguridad social</td><td>57.3%</td></tr>
+    <tr><td>Calidad y espacios de vivienda</td><td>11.1%</td></tr>
+    <tr><td>Servicios básicos vivienda</td><td>19.8%</td></tr>
+    <tr><td>Acceso a la alimentación</td><td>20.4%</td></tr>
+  </table>
+
+  <h2>2. Panel de gráficos generados con Google Charts</h2>
+  <div class="grid">
+    <div class="card full">
+      <div id="table_div"></div>
+      <p class="note">Tabla general de indicadores usada por los gráficos.</p>
+    </div>
+
+    <div class="card">
+      <div id="chart_line"></div>
+      <p class="note">Gráfico de líneas: evolución del porcentaje de pobreza (2008–2018).</p>
+    </div>
+
+    <div class="card">
+      <div id="chart_col"></div>
+      <p class="note">Gráfico de columnas: comparación de población en pobreza y pobreza extrema.</p>
+    </div>
+
+    <div class="card">
+      <div id="chart_bar"></div>
+      <p class="note">Gráfico de barras: comparación de pobreza y pobreza extrema por tipo.</p>
+    </div>
+
+    <div class="card full">
+      <div id="chart_pie"></div>
+      <p class="note">Gráfico de pastel: distribución de carencias sociales (2018).</p>
+    </div>
+
+    <div class="card">
+      <div id="chart_area"></div>
+      <p class="note">Gráfico de área: distribución acumulada de población en pobreza.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Elaborado por: Javier Alberto Chavez Cordova — Actividad 8. Ejercicio — Visualización de datos con Google Charts.</p>
+  </footer>
+</body>
+</html>
